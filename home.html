@@ -49,14 +49,14 @@
 
 <div class="qb">
 <div class="qb-head">
-<div class="qb-brand"><div class="qb-logo">QB</div><div><div class="qb-name">QuadBreak <span>v1.60</span></div><div class="qb-tag">Systematic multi-strategy trading · XAUUSD</div></div></div>
-<div class="qb-pills"><span class="pill live"><i></i>Live forward test</span><span class="pill">9 strategies</span><span class="pill">MQL5 · MetaTrader 5</span><span class="pill">Python research engine</span></div>
+<div class="qb-brand"><div class="qb-logo">QB</div><div><div class="qb-name">QuadBreak <span>v1.70</span></div><div class="qb-tag">Systematic multi-strategy trading · XAUUSD</div></div></div>
+<div class="qb-pills"><span class="pill live"><i></i>Live forward test</span><span class="pill">12 strategies</span><span class="pill">MQL5 · MetaTrader 5</span><span class="pill">Python research engine</span></div>
 </div>
 
-<p class="qb-intro">Nine independent strategies run as one portfolio, with position sizing that scales down when recent portfolio volatility rises. Every strategy and rule was researched on a tick-level engine I built in Python, and had to pass the same out-of-sample tests before it went in. Strategy logic and parameters are kept private.</p>
+<p class="qb-intro">Twelve independent strategies run as one portfolio, with position sizing that scales down when recent portfolio volatility rises. Every strategy and rule was researched on a tick-level engine I built in Python, and had to pass the same out-of-sample tests before it went in. Strategy logic and parameters are kept private.</p>
 
 <div class="qb-arch">
-<div class="mod"><div class="ic">◈</div><b>Signal layer</b><span>9 independent strategies</span></div>
+<div class="mod"><div class="ic">◈</div><b>Signal layer</b><span>12 independent strategies</span></div>
 <div class="arrow">→</div>
 <div class="mod"><div class="ic">◐</div><b>Risk engine</b><span data-kpi="risk">2.2% per strategy · volatility targeting</span></div>
 <div class="arrow">→</div>
@@ -66,14 +66,14 @@
 </div>
 
 <div class="qb-kpis">
-<div><span>Avg. monthly growth</span><b data-kpi="avg_month">40.6%</b></div>
-<div><span>Max drawdown</span><b data-kpi="mdd">49.2%</b></div>
-<div><span>Sharpe</span><b data-kpi="sharpe">3.08</b></div>
-<div><span>Sortino</span><b data-kpi="sortino">10.3</b></div>
-<div><span>Calmar</span><b data-kpi="calmar">119</b></div>
-<div><span>Profit factor</span><b data-kpi="pf">1.39</b></div>
+<div><span>Avg. monthly growth</span><b data-kpi="avg_month">68.7%</b></div>
+<div><span>Max drawdown</span><b data-kpi="mdd">48.4%</b></div>
+<div><span>Sharpe</span><b data-kpi="sharpe">4.06</b></div>
+<div><span>Sortino</span><b data-kpi="sortino">11.6</b></div>
+<div><span>Calmar</span><b data-kpi="calmar">1095</b></div>
+<div><span>Profit factor</span><b data-kpi="pf">1.52</b></div>
 <div><span>Win rate</span><b data-kpi="win">46%</b></div>
-<div><span>Trades</span><b data-kpi="trades">1,678</b></div>
+<div><span>Trades</span><b data-kpi="trades">2,224</b></div>
 <div><span>Profitable months</span><b data-kpi="pos_months">22/23</b></div>
 </div>
 
@@ -88,7 +88,7 @@
 
 <div class="qb-card">
 <div class="qb-card-head"><b>Return by period</b><span class="muted">fresh $1,000 start · worst of the four conditions</span></div>
-<div class="tablewrap"><table class="qb-table periods" aria-label="QuadBreak v1.60 results by period">
+<div class="tablewrap"><table class="qb-table periods" aria-label="QuadBreak v1.70 results by period">
 <thead><tr><th>Period</th><th>Avg. monthly growth</th><th>Max drawdown</th></tr></thead>
 <tbody>
 <tr><td>2025 <em>out-of-sample</em></td><td data-pg="2025"></td><td data-pm="2025"></td></tr>
@@ -125,7 +125,7 @@
 </div>
 
 <div class="qb-card">
-<div class="qb-card-head"><b>Strategy breakdown</b><span class="muted">9 strategies, anonymized · in R (1R = the risk on one trade) · raw-spread condition</span></div>
+<div class="qb-card-head"><b>Strategy breakdown</b><span class="muted">12 strategies, anonymized · in R (1R = the risk on one trade) · raw-spread condition</span></div>
 <div id="strategies"></div>
 <p class="muted" style="margin:10px 0 4px;font-size:12.5px">R-multiples measure each strategy's signal quality independent of position size, so this table is the same for every risk profile. Strategy names and rules are kept private.</p>
 </div>
@@ -138,11 +138,12 @@
 <div><b>v1.30</b><span>Portfolio volatility targeting</span></div>
 <div><b>v1.40</b><span>Two new strategies, 7 in total</span></div>
 <div><b>v1.50</b><span>All 9 strategies combined at equal risk</span></div>
-<div class="now"><b>v1.60</b><span>Volatility targeting across all 9 strategies · now forward-testing on a live account</span></div>
+<div><b>v1.60</b><span>Volatility targeting across all 9 strategies; forward-testing on a live account</span></div>
+<div class="now"><b>v1.70</b><span>Three new strategies, 12 in total, each passing the same gates and adding to the portfolio at matched drawdown · now forward-testing</span></div>
 </div>
 </div>
 
-<p class="qb-foot">v1.60, simulated on 151M+ ticks from Jan 2025 to Nov 12, 2026, starting from $1,000. Stats use the raw-spread condition, the weakest of four tested. Sharpe and Sortino are annualized from daily returns. Calmar is the annualized compound return divided by max drawdown, and it's large because gains compound monthly. These are backtest results, not live performance, and simulated results don't guarantee future returns.</p>
+<p class="qb-foot">v1.70, simulated on 151M+ ticks from Jan 2025 to Nov 12, 2026, starting from $1,000. Stats use the raw-spread condition, the weakest of four tested. Sharpe and Sortino are annualized from daily returns. Calmar is the annualized compound return divided by max drawdown, and it's large because gains compound monthly. These are backtest results, not live performance, and simulated results don't guarantee future returns.</p>
 </div>
 </section>
 
@@ -401,6 +402,6 @@
 <div><a href="mailto:nate.puangpanbut@gmail.com">nate.puangpanbut@gmail.com</a> · <a href="https://www.linkedin.com/in/suraporn/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Suraporn" target="_blank" rel="noopener">GitHub</a> · <a href="https://suraporn.github.io/ds/" target="_blank" rel="noopener">Data science portfolio</a></div>
 </div></footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
-<script src="charts.js?v=16"></script>
+<script src="charts.js?v=17"></script>
 </body>
 </html>

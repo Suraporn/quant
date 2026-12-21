@@ -235,7 +235,7 @@
     heatmap($("#heatmap"), B, V);
     calendar($("#calendar"), V);
   }
-  fetch("versions.json?v=2").then((r) => r.json()).then((D) => {
+  fetch("versions.json?v=4").then((r) => r.json()).then((D) => {
     DATA = D; render(); strategies($("#strategies"), D.strategies);
   }).catch((err) => { console.error(err); document.querySelectorAll("#chart-equity,#chart-dd,#heatmap,#calendar,#strategies").forEach((h) => { h.textContent = "Data couldn't load."; }); });
 
