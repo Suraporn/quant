@@ -247,4 +247,12 @@
     heatmap($("#al-heatmap"), B, V);
     calendar($("#al-calendar"), V);
   }).catch((err) => { console.error(err); document.querySelectorAll("#al-equity,#al-dd,#al-heatmap,#al-calendar").forEach((h) => { h.textContent = "Data couldn't load."; }); });
+  // ---------- DayBreak (third system) ----------
+  if ($("#db-equity")) fetch("daybreak.json?v=1").then((r) => r.json()).then((A) => {
+    const B = A.base, V = A.versions.high;
+    equity($("#db-equity"), B, V);
+    drawdown($("#db-dd"), B, V);
+    heatmap($("#db-heatmap"), B, V);
+    calendar($("#db-calendar"), V);
+  }).catch((err) => { console.error(err); document.querySelectorAll("#db-equity,#db-dd,#db-heatmap,#db-calendar").forEach((h) => { h.textContent = "Data couldn't load."; }); });
 })();
