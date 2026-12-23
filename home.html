@@ -16,7 +16,7 @@
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="#top">Nate Puangpanbut</a>
-<nav><a href="#quadbreak">QuadBreak</a><a href="#daybreak">DayBreak</a><a href="#alfred">Alfred</a><a href="#process">Process</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav><a href="#qdbreak">QDBreak</a><a href="#quadbreak">QuadBreak</a><a href="#victor">Victor</a><a href="#daybreak">DayBreak</a><a href="#alfred">Alfred</a><a href="#process">Process</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main class="wrap" id="top">
@@ -25,7 +25,7 @@
 <div class="eyebrow">Quantitative Researcher · Algorithmic Trading · ML</div>
 <h1>Trading systems that are tested hard before they trade.</h1>
 <p class="lead">I'm a quantitative researcher and data scientist with 10+ years of experience in machine learning, statistical modeling and optimization. I&nbsp;design, backtest and run algorithmic trading systems end to end, from a tick-level research engine in Python to a live MQL5 system, and I use agentic AI workflows to move from idea to tested result quickly.</p>
-<div class="btns"><a class="btn primary" href="#quadbreak">See QuadBreak</a><a class="btn primary" href="#daybreak">See DayBreak</a><a class="btn primary" href="#alfred">See Alfred</a><a class="btn" href="files/resume.pdf?v=11" target="_blank">Download résumé</a></div>
+<div class="btns"><a class="btn primary" href="#qdbreak">See QDBreak</a><a class="btn primary" href="#quadbreak">See QuadBreak</a><a class="btn primary" href="#victor">See Victor</a><a class="btn primary" href="#daybreak">See DayBreak</a><a class="btn primary" href="#alfred">See Alfred</a><a class="btn" href="files/resume.pdf?v=11" target="_blank">Download résumé</a></div>
 <div class="socials">
 <a href="https://www.linkedin.com/in/suraporn/" target="_blank" rel="noopener">LinkedIn ↗</a>
 <a href="https://suraporn.github.io/ds/" target="_blank" rel="noopener">Data science portfolio ↗</a>
@@ -42,6 +42,96 @@
 <div><b>12</b><span>cost &amp; latency stress conditions</span></div>
 <div><b>9</b><span>strategies in the live portfolio</span></div>
 </div>
+
+<section id="qdbreak">
+<h2>QDBreak</h2>
+<p class="sub">QuadBreak and DayBreak combined into a single EA, on one chart.</p>
+
+<div class="qb al">
+<div class="qb-head">
+<div class="qb-brand"><div class="qb-logo">QD</div><div><div class="qb-name">QDBreak <span>v1.01</span></div><div class="qb-tag">Combined system · XAUUSD</div></div></div>
+<div class="qb-pills"><span class="pill">QuadBreak + DayBreak in one EA</span><span class="pill">21 strategies</span><span class="pill">MQL5 · MetaTrader 5</span><span class="pill">Backtest · MT5-tested</span></div>
+</div>
+
+<p class="qb-intro">QDBreak runs QuadBreak's 13 strategies and DayBreak's 8 together in one EA, with the day-trading part sized at half of QuadBreak's risk per strategy. Combining the two keeps QuadBreak's growth while the day-trading part smooths the bad months. It comes in a low-risk build (v1.00) and a high-risk build (v1.01). Method and parameters are kept private.</p>
+
+<div class="qb-arch">
+<div class="mod"><div class="ic">◈</div><b>Signal layer</b><span>13 QuadBreak + 8 DayBreak strategies</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">◐</div><b>Risk engine</b><span>1.7% / 0.85% per strategy · volatility targeting on the QuadBreak part</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">▲</div><b>Execution</b><span>One MQL5 expert advisor · MT5</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">◉</div><b>Monitoring</b><span>Two panels, one pause and close-all control</span></div>
+</div>
+
+<div class="qb-kpis">
+<div><span>Avg. monthly growth</span><b>80.7%</b></div>
+<div><span>Max drawdown</span><b>45.7%</b></div>
+<div><span>Sharpe</span><b>4.75</b></div>
+<div><span>Sortino</span><b>14.2</b></div>
+<div><span>Calmar</span><b>2,653</b></div>
+<div><span>Profit factor</span><b>1.56</b></div>
+<div><span>Win rate</span><b>51%</b></div>
+<div><span>Trades</span><b>5,443</b></div>
+<div><span>Profitable months</span><b>23/23</b></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Equity <span class="muted">growth of $1,000, log scale · compounding</span></b>
+<div class="legend chart-legend"><span class="sw main"></span>Normal costs</div>
+</div>
+<div class="chart-host" id="qd-equity" aria-label="QDBreak equity"></div>
+<div class="qb-card-head sub-head"><b>Drawdown <span class="muted">worst intraday drop from the running peak</span></b></div>
+<div class="chart-host" id="qd-dd" aria-label="QDBreak drawdown"></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Results by period</b><span class="muted">backtest · $1,000 at the start of each period · normal-cost condition</span></div>
+<div class="tablewrap"><table class="qb-table periods" aria-label="QDBreak backtest results by period">
+<thead><tr><th>Period</th><th>Avg. monthly growth</th><th>Max drawdown</th><th>$1,000 becomes</th></tr></thead>
+<tbody>
+<tr><td>2025</td><td>68.5%</td><td>45.7%</td><td>$523,366</td></tr>
+<tr><td>Jan–Jun 2026</td><td>95.8%</td><td>30.0%</td><td>$54,435</td></tr>
+<tr><td>Jul–Nov 2026</td><td>97.4%</td><td>27.9%</td><td>$19,961</td></tr>
+<tr class="tot"><td>Whole period (23 months)</td><td>80.7%</td><td>45.7%</td><td>$550M</td></tr>
+</tbody>
+</table></div>
+</div>
+<div class="qb-card">
+<div class="qb-card-head"><b>Two builds compared</b><span class="muted">same strategies and trades, different position size · Jan 2025 – Nov 2026</span></div>
+<div class="tablewrap"><table class="qb-table profiles" aria-label="QDBreak builds compared">
+<thead><tr><th>Build</th><th>Risk per strategy (QuadBreak / DayBreak part)</th><th>Avg. monthly growth</th><th>Max drawdown</th><th>Sharpe</th><th>$1,000 grows to</th></tr></thead>
+<tbody>
+<tr><td>v1.00 · low risk</td><td>0.4% / 0.2%</td><td class="up">18.0%</td><td class="dn">13.0%</td><td>4.83</td><td>$40,160</td></tr>
+<tr class="on"><td>v1.01 · high risk</td><td>1.7% / 0.85%</td><td class="up">80.7%</td><td class="dn">45.7%</td><td>4.75</td><td>$550M</td></tr>
+</tbody>
+</table></div>
+<p class="muted" style="margin:10px 0 2px;font-size:12.5px">Everything else on this panel shows v1.01.</p>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Monthly returns</b><span class="muted">normal-cost condition</span></div>
+<div id="qd-heatmap" class="heat" aria-label="QDBreak monthly returns"></div>
+</div>
+
+<div class="qb-card cal-card">
+<div class="qb-card-head"><b>Daily P&amp;L</b><span class="muted">normal-cost condition</span></div>
+<div id="qd-calendar" class="cal"></div>
+<div class="chart-tip cal-tip" hidden></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Version history</b></div>
+<div class="vh">
+<div><b>v1.00</b><span>Low-risk build: QuadBreak v1.71 and DayBreak v1.02 in one EA</span></div>
+<div class="now"><b>v1.01</b><span>High-risk build of the same EA</span></div>
+</div>
+</div>
+
+<p class="qb-foot">These are backtest results for QDBreak v1.01 on tick data from Jan 2025 to Nov 12, 2026, with compounding, not live performance. Trades counts each part of a scaled exit separately. Stats and charts use the normal-cost condition. Sharpe and Sortino are annualized from daily returns. Simulated results don't guarantee future returns.</p>
+</div>
+</section>
 
 <section id="quadbreak">
 <h2>QuadBreak</h2>
@@ -148,20 +238,99 @@
 </div>
 </section>
 
+<section id="victor">
+<h2>Victor</h2>
+<p class="sub">A multi-strategy swing-trading EA for gold.</p>
+
+<div class="qb al">
+<div class="qb-head">
+<div class="qb-brand"><div class="qb-logo">VI</div><div><div class="qb-name">Victor <span>v1.10</span></div><div class="qb-tag">Swing-trading system · XAUUSD</div></div></div>
+<div class="qb-pills"><span class="pill">6 strategies</span><span class="pill">Holds up to 3 days</span><span class="pill">MQL5 · MetaTrader 5</span><span class="pill">Backtest · 0.7% risk</span></div>
+</div>
+
+<p class="qb-intro">Victor runs six independent strategies as one portfolio, mostly on the 4-hour chart, holding trades for up to three days. Every trade has a stop. It was researched on the same tick-level engine and test pipeline as QuadBreak. Method and parameters are kept private.</p>
+
+<div class="qb-arch">
+<div class="mod"><div class="ic">◈</div><b>Signal layer</b><span>6 independent strategies</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">◐</div><b>Risk engine</b><span>0.7% of balance per strategy · compounding</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">▲</div><b>Execution</b><span>MQL5 expert advisor · MT5</span></div>
+<div class="arrow">→</div>
+<div class="mod"><div class="ic">◉</div><b>Exit</b><span>Automatic stop and target · up to 3-day hold</span></div>
+</div>
+
+<div class="qb-kpis">
+<div><span>Avg. monthly growth</span><b>11.6%</b></div>
+<div><span>Max drawdown</span><b>18.3%</b></div>
+<div><span>Sharpe</span><b>3.33</b></div>
+<div><span>Sortino</span><b>7.9</b></div>
+<div><span>Calmar</span><b>14.8</b></div>
+<div><span>Profit factor</span><b>1.64</b></div>
+<div><span>Win rate</span><b>49%</b></div>
+<div><span>Trades</span><b>1,147</b></div>
+<div><span>Profitable months</span><b>21/23</b></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Equity <span class="muted">growth of $1,000, log scale · compounding</span></b>
+<div class="legend chart-legend"><span class="sw main"></span>Normal costs</div>
+</div>
+<div class="chart-host" id="vi-equity" aria-label="Victor equity"></div>
+<div class="qb-card-head sub-head"><b>Drawdown <span class="muted">worst intraday drop from the running peak</span></b></div>
+<div class="chart-host" id="vi-dd" aria-label="Victor drawdown"></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Results by period</b><span class="muted">backtest · $1,000 at the start of each period · normal-cost condition</span></div>
+<div class="tablewrap"><table class="qb-table periods" aria-label="Victor backtest results by period">
+<thead><tr><th>Period</th><th>Avg. monthly growth</th><th>Max drawdown</th><th>$1,000 becomes</th></tr></thead>
+<tbody>
+<tr><td>2025</td><td>10.0%</td><td>18.3%</td><td>$3,144</td></tr>
+<tr><td>Jan–Jun 2026</td><td>12.9%</td><td>9.3%</td><td>$2,060</td></tr>
+<tr><td>Jul–Nov 2026</td><td>14.6%</td><td>10.9%</td><td>$1,821</td></tr>
+<tr class="tot"><td>Whole period (23 months)</td><td>11.6%</td><td>18.3%</td><td>$11,498</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Monthly returns</b><span class="muted">normal-cost condition</span></div>
+<div id="vi-heatmap" class="heat" aria-label="Victor monthly returns"></div>
+</div>
+
+<div class="qb-card cal-card">
+<div class="qb-card-head"><b>Daily P&amp;L</b><span class="muted">normal-cost condition</span></div>
+<div id="vi-calendar" class="cal"></div>
+<div class="chart-tip cal-tip" hidden></div>
+</div>
+
+<div class="qb-card">
+<div class="qb-card-head"><b>Version history</b></div>
+<div class="vh">
+<div><b>v1.00</b><span>First version: three swing strategies</span></div>
+<div class="now"><b>v1.10</b><span>Three new strategies, 6 in total</span></div>
+</div>
+</div>
+
+<p class="qb-foot">These are backtest results for Victor v1.10 on tick data from Jan 2025 to Nov 12, 2026, at 0.7% of balance per strategy with compounding, not live performance. Stats and charts use the normal-cost condition. Sharpe and Sortino are annualized from daily returns. Simulated results don't guarantee future returns.</p>
+</div>
+</section>
+
 <section id="daybreak">
 <h2>DayBreak</h2>
 <p class="sub">A day-trading EA for gold where every trade closes the same day.</p>
 
 <div class="qb al">
 <div class="qb-head">
-<div class="qb-brand"><div class="qb-logo">DB</div><div><div class="qb-name">DayBreak <span>v1.00</span></div><div class="qb-tag">Day-trading system · XAUUSD</div></div></div>
-<div class="qb-pills"><span class="pill">3 strategies</span><span class="pill">Flat by end of day</span><span class="pill">MQL5 · MetaTrader 5</span><span class="pill">Backtest · 1% risk</span></div>
+<div class="qb-brand"><div class="qb-logo">DB</div><div><div class="qb-name">DayBreak <span>v1.02</span></div><div class="qb-tag">Day-trading system · XAUUSD</div></div></div>
+<div class="qb-pills"><span class="pill">8 strategies</span><span class="pill">Flat by end of day</span><span class="pill">MQL5 · MetaTrader 5</span><span class="pill">Backtest · 1% risk</span></div>
 </div>
 
-<p class="qb-intro">DayBreak runs three independent intraday strategies as one portfolio. Every trade has a stop and a target and is closed by the end of the day, so nothing is held overnight. It was researched on the same tick-level engine and test pipeline as QuadBreak, and has a low correlation with QuadBreak. Method and parameters are kept private.</p>
+<p class="qb-intro">DayBreak runs eight independent intraday strategies as one portfolio. Every trade has a stop and a target and is closed by the end of the day, so nothing is held overnight. It was researched on the same tick-level engine and test pipeline as QuadBreak, and has a low correlation with it. Method and parameters are kept private.</p>
 
 <div class="qb-arch">
-<div class="mod"><div class="ic">◈</div><b>Signal layer</b><span>3 independent intraday strategies</span></div>
+<div class="mod"><div class="ic">◈</div><b>Signal layer</b><span>8 independent intraday strategies</span></div>
 <div class="arrow">→</div>
 <div class="mod"><div class="ic">◐</div><b>Risk engine</b><span>1% of balance per strategy · compounding</span></div>
 <div class="arrow">→</div>
@@ -171,20 +340,20 @@
 </div>
 
 <div class="qb-kpis">
-<div><span>Avg. monthly growth</span><b>9.2%</b></div>
-<div><span>Max drawdown</span><b>24.1%</b></div>
-<div><span>Sharpe</span><b>2.40</b></div>
-<div><span>Sortino</span><b>4.3</b></div>
-<div><span>Calmar</span><b>7.8</b></div>
-<div><span>Profit factor</span><b>1.38</b></div>
-<div><span>Win rate</span><b>47%</b></div>
-<div><span>Trades</span><b>1,018</b></div>
-<div><span>Profitable months</span><b>16/23</b></div>
+<div><span>Avg. monthly growth</span><b>16.9%</b></div>
+<div><span>Max drawdown</span><b>19.2%</b></div>
+<div><span>Sharpe</span><b>3.83</b></div>
+<div><span>Sortino</span><b>7.6</b></div>
+<div><span>Calmar</span><b>28.8</b></div>
+<div><span>Profit factor</span><b>1.56</b></div>
+<div><span>Win rate</span><b>53%</b></div>
+<div><span>Trades</span><b>3,135</b></div>
+<div><span>Profitable months</span><b>21/23</b></div>
 </div>
 
 <div class="qb-card">
 <div class="qb-card-head"><b>Equity <span class="muted">growth of $1,000, log scale · compounding</span></b>
-<div class="legend chart-legend"><span class="sw main"></span>Raw spread (worst) <span class="sw ctx"></span>Other 3 conditions</div>
+<div class="legend chart-legend"><span class="sw main"></span>Normal costs</div>
 </div>
 <div class="chart-host" id="db-equity" aria-label="DayBreak equity"></div>
 <div class="qb-card-head sub-head"><b>Drawdown <span class="muted">worst intraday drop from the running peak</span></b></div>
@@ -192,25 +361,25 @@
 </div>
 
 <div class="qb-card">
-<div class="qb-card-head"><b>Results by period</b><span class="muted">backtest · $1,000 at the start of each period · worst of the four conditions</span></div>
+<div class="qb-card-head"><b>Results by period</b><span class="muted">backtest · $1,000 at the start of each period · normal-cost condition</span></div>
 <div class="tablewrap"><table class="qb-table periods" aria-label="DayBreak backtest results by period">
-<thead><tr><th>Period</th><th>Avg. monthly growth</th><th>Max drawdown</th></tr></thead>
+<thead><tr><th>Period</th><th>Avg. monthly growth</th><th>Max drawdown</th><th>$1,000 becomes</th></tr></thead>
 <tbody>
-<tr><td>2025</td><td>7.4%</td><td>25.4%</td></tr>
-<tr><td>Jan–Jun 2026</td><td>7.0%</td><td>14.1%</td></tr>
-<tr><td>Jul–Nov 2026</td><td>15.0%</td><td>17.5%</td></tr>
-<tr class="tot"><td>Whole period (23 months, raw spread)</td><td>9.2%</td><td>24.1%</td></tr>
+<tr><td>2025</td><td>14.6%</td><td>19.2%</td><td>$5,105</td></tr>
+<tr><td>Jan–Jun 2026</td><td>18.4%</td><td>10.9%</td><td>$2,730</td></tr>
+<tr><td>Jul–Nov 2026</td><td>21.6%</td><td>13.3%</td><td>$2,365</td></tr>
+<tr class="tot"><td>Whole period (23 months)</td><td>16.9%</td><td>19.2%</td><td>$32,963</td></tr>
 </tbody>
 </table></div>
 </div>
 
 <div class="qb-card">
-<div class="qb-card-head"><b>Monthly returns</b><span class="muted">raw-spread condition</span></div>
+<div class="qb-card-head"><b>Monthly returns</b><span class="muted">normal-cost condition</span></div>
 <div id="db-heatmap" class="heat" aria-label="DayBreak monthly returns"></div>
 </div>
 
 <div class="qb-card cal-card">
-<div class="qb-card-head"><b>Daily P&amp;L</b><span class="muted">raw-spread condition</span></div>
+<div class="qb-card-head"><b>Daily P&amp;L</b><span class="muted">normal-cost condition</span></div>
 <div id="db-calendar" class="cal"></div>
 <div class="chart-tip cal-tip" hidden></div>
 </div>
@@ -218,11 +387,13 @@
 <div class="qb-card">
 <div class="qb-card-head"><b>Version history</b></div>
 <div class="vh">
-<div class="now"><b>v1.00</b><span>First version: three intraday strategies on QuadBreak's framework (panel, pause and close-all controls, restart safety)</span></div>
+<div><b>v1.00</b><span>First version: three intraday strategies on QuadBreak's framework</span></div>
+<div><b>v1.01</b><span>Improved exits</span></div>
+<div class="now"><b>v1.02</b><span>Five new strategies, 8 in total</span></div>
 </div>
 </div>
 
-<p class="qb-foot">These are backtest results for DayBreak v1.00 on tick data from Jan 2025 to Nov 12, 2026, at 1% of balance per strategy with compounding, not live performance. Stats and charts use the raw-spread condition, the weakest of four tested; the period table shows the worst of the four. Sharpe and Sortino are annualized from daily returns. Simulated results don't guarantee future returns.</p>
+<p class="qb-foot">These are backtest results for DayBreak v1.02 on tick data from Jan 2025 to Nov 12, 2026, at 1% of balance per strategy with compounding, not live performance. Trades counts each part of a scaled exit separately. Stats and charts use the normal-cost condition. Sharpe and Sortino are annualized from daily returns. Simulated results don't guarantee future returns.</p>
 </div>
 </section>
 
@@ -349,7 +520,7 @@
 
 <section id="projects">
 <h2>Projects</h2>
-<p class="sub">Research beyond QuadBreak, DayBreak and Alfred, plus quant-relevant work from my roles and studies.</p>
+<p class="sub">Research beyond these trading systems, plus quant-relevant work from my roles and studies.</p>
 <div class="groups">
 <h3 class="group">Trading research</h3>
 <div class="cases">
@@ -481,6 +652,6 @@
 <div><a href="mailto:nate.puangpanbut@gmail.com">nate.puangpanbut@gmail.com</a> · <a href="https://www.linkedin.com/in/suraporn/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Suraporn" target="_blank" rel="noopener">GitHub</a> · <a href="https://suraporn.github.io/ds/" target="_blank" rel="noopener">Data science portfolio</a></div>
 </div></footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
-<script src="charts.js?v=19"></script>
+<script src="charts.js?v=20"></script>
 </body>
 </html>

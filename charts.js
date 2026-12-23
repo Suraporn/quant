@@ -90,13 +90,13 @@
       });
     }
     xAxisMonths(f, B.dates, X);
-    ["b25", "d1", "d5", "raw"].forEach((k) => {
+    ["b25", "d1", "d5", "raw"].filter((k) => V.eq[k]).forEach((k) => {
       el("path", { d: V.eq[k].map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(""), class: k === "raw" ? "line-main" : "line-ctx" }, f.svg);
     });
     const dot = el("circle", { r: 5, class: "dot", visibility: "hidden" }, f.svg);
     hover(f, n, X, (i) => {
       dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(V.eq.raw[i])); dot.setAttribute("visibility", "visible");
-      const rows = ["raw", "b25", "d1", "d5"].map((k) => `<div class="r${k === "raw" ? " main" : ""}"><span>${B.labels[k]}</span><b>${fmtMoney(V.eq[k][i])}</b></div>`).join("");
+      const rows = ["raw", "b25", "d1", "d5"].filter((k) => V.eq[k]).map((k) => `<div class="r${k === "raw" ? " main" : ""}"><span>${B.labels[k]}</span><b>${fmtMoney(V.eq[k][i])}</b></div>`).join("");
       showTip(f, `<div class="h">${fmtDate(B.dates[i])}</div>${rows}`, X(i), Y(V.eq.raw[i]));
     }, [dot]);
   }
@@ -247,12 +247,12 @@
     heatmap($("#al-heatmap"), B, V);
     calendar($("#al-calendar"), V);
   }).catch((err) => { console.error(err); document.querySelectorAll("#al-equity,#al-dd,#al-heatmap,#al-calendar").forEach((h) => { h.textContent = "Data couldn't load."; }); });
-  // ---------- DayBreak (third system) ----------
-  if ($("#db-equity")) fetch("daybreak.json?v=1").then((r) => r.json()).then((A) => {
-    const B = A.base, V = A.versions.high;
-    equity($("#db-equity"), B, V);
-    drawdown($("#db-dd"), B, V);
-    heatmap($("#db-heatmap"), B, V);
-    calendar($("#db-calendar"), V);
-  }).catch((err) => { console.error(err); document.querySelectorAll("#db-equity,#db-dd,#db-heatmap,#db-calendar").forEach((h) => { h.textContent = "Data couldn't load."; }); });
+  // ---------- other systems: one panel each (prefix-xxx ids) ----------
+  [["qd", "qdbreak.json?v=1"], ["vi", "victor.json?v=1"], ["db", "daybreak.json?v=2"]].forEach(([p, f]) => {
+    if (!$(`#${p}-equity`)) return;
+    fetch(f).then((r) => r.json()).then((A) => {
+      const B = A.base, V = A.versions.high;
+      equity($(`#${p}-equity`), B, V); drawdown($(`#${p}-dd`), B, V); heatmap($(`#${p}-heatmap`), B, V); calendar($(`#${p}-calendar`), V);
+    }).catch((err) => { console.error(err); [`#${p}-equity`, `#${p}-dd`, `#${p}-heatmap`, `#${p}-calendar`].forEach((h) => { const e = $(h); if (e) e.textContent = "Data couldn't load."; }); });
+  });
 })();
